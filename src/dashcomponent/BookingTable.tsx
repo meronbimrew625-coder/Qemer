@@ -55,19 +55,26 @@ export function BookingTable({
   onRowClick,
 }: BookingTableProps) {
   const table = useTable({
+    autoResetPageIndex: false,
     features,
     data,
     columns,
+    initialState: {
+      pagination: {
+        pageIndex: 0,
+        pageSize: 5,
+      },
+    },
   });
 
   return (
     <div className="w-full overflow-hidden rounded-xl bg-white shadow-sm">
-      <div className="flex items-center justify-start gap-3 border-b border-slate-200 bg-white px-8 py-8">
+      <div className="flex items-center justify-start gap-3 border-b border-slate-200 bg-white px-6 py-4">
         <Input
           placeholder="Search by student name or booking ID..."
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
-          className="h-12 w-full max-w-[400px] rounded-xl border-slate-200 bg-white px-4 text-base shadow-sm placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="h-10 w-full max-w-[400px] rounded-xl border-slate-200 bg-white px-4 text-sm shadow-sm placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500"
         />
 
         <DropdownMenu>
@@ -75,7 +82,7 @@ export function BookingTable({
             render={
               <Button
                 variant="outline"
-                className="h-12 w-[156px] justify-between rounded-xl border border-slate-200 bg-white px-6 text-base font-semibold text-slate-900 shadow-sm hover:bg-slate-50"
+                className="h-10 w-[156px] justify-between rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-900 shadow-sm hover:bg-slate-50"
               >
                 {status === "all"
                   ? "All"
@@ -96,28 +103,28 @@ export function BookingTable({
 
               <DropdownMenuItem
                 onClick={() => onStatusChange("all")}
-                className="cursor-pointer rounded-lg px-3 py-4 text-base font-semibold text-slate-900 outline-none focus:bg-blue-50 focus:text-blue-700"
+                className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold text-slate-900 outline-none focus:bg-blue-50 focus:text-blue-700"
               >
                 All
               </DropdownMenuItem>
 
               <DropdownMenuItem
                 onClick={() => onStatusChange("confirmed")}
-                className="cursor-pointer rounded-lg px-3 py-4 text-base font-semibold text-slate-900 outline-none focus:bg-blue-50 focus:text-blue-700"
+                className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold text-slate-900 outline-none focus:bg-blue-50 focus:text-blue-700"
               >
                 Confirmed
               </DropdownMenuItem>
 
               <DropdownMenuItem
                 onClick={() => onStatusChange("completed")}
-                className="cursor-pointer rounded-lg px-3 py-4 text-base font-semibold text-slate-900 outline-none focus:bg-blue-50 focus:text-blue-700"
+                className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold text-slate-900 outline-none focus:bg-blue-50 focus:text-blue-700"
               >
                 Completed
               </DropdownMenuItem>
 
               <DropdownMenuItem
                 onClick={() => onStatusChange("cancelled")}
-                className="cursor-pointer rounded-lg px-3 py-4 text-base font-semibold text-slate-900 outline-none focus:bg-blue-50 focus:text-blue-700"
+                className="cursor-pointer rounded-lg px-3 py-3 text-sm font-semibold text-slate-900 outline-none focus:bg-blue-50 focus:text-blue-700"
               >
                 Cancelled
               </DropdownMenuItem>
@@ -132,12 +139,12 @@ export function BookingTable({
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
-                className="h-[78px] border-b border-slate-300 hover:bg-slate-50"
+                className="h-12 border-b border-slate-300 hover:bg-slate-50"
               >
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
-                    className="h-[78px] whitespace-nowrap px-6 text-base font-bold text-slate-700"
+                    className="h-12 whitespace-nowrap px-4 text-sm font-bold text-slate-700"
                   >
                     {header.isPlaceholder ? null : (
                       <table.FlexRender header={header} />
@@ -154,12 +161,12 @@ export function BookingTable({
                 <TableRow
                   key={row.id}
                   onClick={() => onRowClick(row.original.id)}
-                  className="h-[81px] cursor-pointer border-b border-slate-300 transition-colors hover:bg-blue-50/40"
+                  className="h-14 cursor-pointer border-b border-slate-300 transition-colors hover:bg-blue-50/40"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
-                      className="h-[81px] whitespace-nowrap px-6 text-base text-slate-600"
+                      className="h-14 whitespace-nowrap px-4 text-sm text-slate-600"
                     >
                       <table.FlexRender cell={cell} />
                     </TableCell>
@@ -170,9 +177,9 @@ export function BookingTable({
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-32 text-center"
+                  className="h-24 text-center"
                 >
-                  <span className="animate-pulse text-base font-semibold text-blue-600">
+                  <span className="animate-pulse text-sm font-semibold text-blue-600">
                     Loading Bookings...
                   </span>
                 </TableCell>
@@ -181,7 +188,7 @@ export function BookingTable({
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-32 text-center text-sm text-slate-500"
+                  className="h-24 text-center text-sm text-slate-500"
                 >
                   No bookings found.
                 </TableCell>
@@ -190,6 +197,27 @@ export function BookingTable({
           </TableBody>
         </Table>
       </div>
+<div className="flex items-center justify-between border-t border-slate-200 px-6 py-3">
+  <Button
+    variant="outline"
+    size="sm"
+    onClick={() => table.previousPage()}
+    disabled={!table.getCanPreviousPage()}
+    className="h-9 rounded-lg border-blue-200 bg-white px-5 font-semibold text-blue-700 shadow-sm transition-all duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-md disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none disabled:hover:border-slate-200 disabled:hover:bg-slate-100 disabled:hover:text-slate-400"
+  >
+    Previous
+  </Button>
+
+  <Button
+    variant="default"
+    size="sm"
+    onClick={() => table.nextPage()}
+    disabled={!table.getCanNextPage()}
+    className="h-9 rounded-lg bg-blue-600 px-5 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 hover:shadow-md disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:hover:bg-slate-200"
+  >
+    Next
+  </Button>
+</div>
     </div>
   );
 }

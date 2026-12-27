@@ -1,14 +1,18 @@
 
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { CarFront } from "lucide-react";
 
+import { CarFront } from "lucide-react";
+import { Toaster } from "./components/ui/sonner";
 import { getBookings } from "./api/bookingsApi";
 
 import { getColumns } from "./dashcomponent/Columns";
 import { BookingTable } from "./dashcomponent/BookingTable";
 import { BookingDetails } from "./dashcomponent/BookingDetails";
+import {
+  useQuery,
+ useQueryClient,
 
+} from "@tanstack/react-query";
 
 import type { BookingFilters } from "./types/bookings";
 
@@ -17,7 +21,8 @@ function App() {
   const [status, setStatus] = useState<
     BookingFilters["status"]
   >("all");
-
+ 
+const queryClient=useQueryClient()
   const [selectedBookingId, setSelectedBookingId] =
     useState<string | null>(null);
 
@@ -31,6 +36,7 @@ const columns = getColumns();
   } = useQuery({
     queryKey: ["bookings", search, status],
     queryFn: () => getBookings({ search, status }),
+   
   });
 
   if (isError) {
@@ -85,10 +91,14 @@ const columns = getColumns();
           if (!open) {
             setSelectedBookingId(null);
           }
+          queryClient.invalidateQueries({
+            queryKey:["bookings"]
+          })
+         
         }}
       />
 
-     
+     <Toaster richColors position="top-right" />
     </div>
   );
 }

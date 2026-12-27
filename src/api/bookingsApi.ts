@@ -74,3 +74,42 @@ export async function getBookingById(
   return selectedBooking;
 }
 
+export async function cancelBooking(
+  id: string
+): Promise<Booking> {
+  await delay(500);
+
+  const allBookings = getStoredBookings();
+
+  const selectedBooking = allBookings.find(
+    (booking) => booking.id === id
+  );
+
+  if (!selectedBooking) {
+    throw new Error("Booking not found");
+  }
+
+  if (selectedBooking.status !== "confirmed") {
+    throw new Error(
+      "Can't Cancel! This booking is no longer confirmed."
+    );
+  }
+
+  const updatedBooking: Booking = {
+    ...selectedBooking,
+    status: "cancelled",
+  };
+
+  const updatedBookings = allBookings.map((booking) =>
+    booking.id === id
+      ? updatedBooking
+      : booking
+  );
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(updatedBookings)
+  );
+
+  return updatedBooking;
+}

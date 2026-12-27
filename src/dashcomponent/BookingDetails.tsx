@@ -1,5 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
+
 import {
   CarFront,
   CalendarDays,
@@ -11,7 +12,9 @@ import {
   Hash,
 } from "lucide-react";
 
-import { getBookingById } from "../api/bookingsApi";
+import { getBookingById, } from "../api/bookingsApi";
+
+import { CancelBooking } from "../dashcomponent/cancelBooking";
 
 import {
   Sheet,
@@ -40,7 +43,8 @@ export function BookingDetails({
   } = useQuery({
     queryKey: ["booking", bookingId],
     queryFn: () => getBookingById(bookingId!),
-    enabled: open && bookingId !== null,
+    enabled: open,
+   
   });
 
   const statusStyles = {
@@ -62,6 +66,7 @@ export function BookingDetails({
               <SheetTitle className="text-xl font-bold text-slate-900">
                 Booking Details
               </SheetTitle>
+
               <SheetDescription className="mt-1">
                 Complete lesson information
               </SheetDescription>
@@ -90,6 +95,7 @@ export function BookingDetails({
                     <p className="text-sm text-blue-100">
                       Booking reference
                     </p>
+
                     <h2 className="mt-1 text-2xl font-bold">
                       {selectedBooking.id}
                     </h2>
@@ -121,9 +127,11 @@ export function BookingDetails({
                     <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                       <UserRound size={19} />
                     </div>
+
                     <p className="text-xs text-slate-500">
                       Student
                     </p>
+
                     <p className="mt-1 text-sm font-bold text-slate-900">
                       {selectedBooking.studentName}
                     </p>
@@ -133,9 +141,11 @@ export function BookingDetails({
                     <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
                       <GraduationCap size={19} />
                     </div>
+
                     <p className="text-xs text-slate-500">
                       Instructor
                     </p>
+
                     <p className="mt-1 text-sm font-bold text-slate-900">
                       {selectedBooking.instructor}
                     </p>
@@ -153,10 +163,12 @@ export function BookingDetails({
                     <div className="rounded-lg bg-amber-50 p-2 text-amber-600">
                       <CalendarDays size={20} />
                     </div>
+
                     <div className="min-w-0">
                       <p className="text-xs text-slate-500">
                         Date
                       </p>
+
                       <p className="mt-1 text-sm font-bold text-slate-900">
                         {selectedBooking.date}
                       </p>
@@ -167,10 +179,12 @@ export function BookingDetails({
                     <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600">
                       <Clock size={20} />
                     </div>
+
                     <div>
                       <p className="text-xs text-slate-500">
                         Time
                       </p>
+
                       <p className="mt-1 text-sm font-bold text-slate-900">
                         {selectedBooking.time}
                       </p>
@@ -187,6 +201,7 @@ export function BookingDetails({
                 <div className="overflow-hidden rounded-xl border border-blue-200 bg-white">
                   <div className="flex items-center gap-2 bg-blue-50 px-5 py-3 text-blue-700">
                     <MapPin size={20} />
+
                     <span className="text-sm font-bold">
                       Addis Ababa Pickup Point
                     </span>
@@ -196,6 +211,7 @@ export function BookingDetails({
                     <p className="text-base font-bold text-slate-900">
                       {selectedBooking.pickupLocation}
                     </p>
+
                     <p className="mt-2 text-xs text-slate-500">
                       Student's designated lesson pickup location
                     </p>
@@ -211,6 +227,7 @@ export function BookingDetails({
                 <div className="rounded-xl border border-slate-200 bg-white p-5">
                   <div className="mb-3 flex items-center gap-2 text-slate-700">
                     <BookOpen size={19} />
+
                     <span className="text-sm font-bold">
                       Lesson Notes
                     </span>
@@ -221,6 +238,25 @@ export function BookingDetails({
                   </p>
                 </div>
               </div>
+
+              {selectedBooking.status === "confirmed" 
+                       && (
+                <CancelBooking
+                  bookingId={selectedBooking.id}
+                  studentName={selectedBooking.studentName}
+                />
+              )}
+
+              {selectedBooking.status === "cancelled"
+               && (
+                <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-center text-sm font-semibold text-red-700">
+                  This booking has been cancelled.
+                </div>)}
+              {selectedBooking.status === "completed" && (
+                <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-center text-sm font-semibold text-green-700">
+                  This booking is Completed.
+                </div>
+              )}
             </>
           )}
         </div>
